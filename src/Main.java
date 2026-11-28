@@ -6,12 +6,16 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
+import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        Game[] games = readGameData("data/week.csv");
         Scanner scanner = new Scanner(System.in);
+        Game[] games = readGameData("data/week.csv");
+        ArrayList<Picks> picks = new ArrayList<>(Arrays.asList(readPicksData("data/picks.csv")));
         Menu menu = new Menu(scanner, games);
         menu.run();
     }

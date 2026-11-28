@@ -31,14 +31,23 @@ public class Leaderboard {
             }
         }
         ArrayList<PlayerScore> standings = new ArrayList<>(playerScores.values());
+        standings.sort((a, b) -> {
+            int percentageComparison = Double.compare(b.getPercentage(), a.getPercentage());
+            if (percentageComparison != 0) {
+                return percentageComparison;
+            }
+            return Integer.compare(b.getCorrect(), a.getCorrect());
+        });
 
         return standings;
     }
 
     public static void printStandings(ArrayList<PlayerScore> standings) {
         System.out.println("Leaderboard:");
+        int rank = 1;
         for (PlayerScore playerScore : standings) {
-            System.out.printf("%-10s %d/%d (%.1f%%)%n", playerScore.getName(), playerScore.getCorrect(), playerScore.getTotal(), playerScore.getPercentage());
+            System.out.printf("%d. %-10s %d/%d (%.1f%%)%n", rank, playerScore.getName(), playerScore.getCorrect(), playerScore.getTotal(), playerScore.getPercentage());
+            rank++;
         }
     }
 }
