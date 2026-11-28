@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.Scanner;
 import java.io.IOException;
 
@@ -43,10 +42,11 @@ public class Menu {
 
     private void makePick() {
         System.out.print("Enter your name: ");
-        String name = scanner.nextLine();
-        if (name.trim().isEmpty()) {
-            System.out.println("Name cannot be empty. Please try again.");
-            return;
+        String name = scanner.nextLine().toLowerCase().trim();
+        while (name.isEmpty() || name.contains(",")) {
+            System.out.println("Invalid name. Please enter a valid name.");
+            System.out.print("Enter your name: ");
+            name = scanner.nextLine().toLowerCase().trim();
         }
         if (games.length == 0) {
             System.out.println("No games loaded.");
@@ -54,6 +54,18 @@ public class Menu {
         }
         viewGames();
         int gameIndex = askInput("Enter the game number: ", 1, games.length) - 1;
+        try {
+            for(Picks p : Main.readPicksData("data/picks.csv")) {
+                if (p.getName().equals(name) && p.getGameId().equals(games[gameIndex].getGameId())) {
+                    System.out.println("You have already made a pick for this game.");
+                    return;
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading picks data: " + e.getMessage());
+            return;
+        }
+        
         String gameId = games[gameIndex].getGameId();
         System.out.print("Enter your pick (home or away team): ");
         String pick = scanner.nextLine().toUpperCase();

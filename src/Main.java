@@ -30,8 +30,7 @@ public class Main {
                 line = br.readLine();
             }
         } catch (IOException e) {
-            e.printStackTrace();
-            throw e; // Rethrow the exception to be handled by the caller
+            throw e;
         } 
         return lines;
         
@@ -84,7 +83,7 @@ public class Main {
             lines = readAllLines(filePath);
         } catch (FileNotFoundException e) {
             return new Picks[0];
-        }
+        } 
         for (int i = 1; i < lines.size(); i++) {
             if (lines.get(i).trim().isEmpty()) {
                 continue; 
