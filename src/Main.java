@@ -6,21 +6,18 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Scanner;
-import java.util.Scanner;
-import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) throws IOException {
         Scanner scanner = new Scanner(System.in);
         Game[] games = readGameData("data/week.csv");
-        ArrayList<Picks> picks = new ArrayList<>(Arrays.asList(readPicksData("data/picks.csv")));
         Menu menu = new Menu(scanner, games);
         menu.run();
     }
 
-    
+
+    // Shared by both loaders so each CSV is read the same way
     public static ArrayList<String> readAllLines(String path) throws IOException {
         ArrayList<String> lines = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(path))) {
@@ -37,9 +34,9 @@ public class Main {
     }
     
     
-    
+    // A missing games file is reported and treated as "no games", so the menu still
+    // starts and can tell the player what is wrong.
     public static Game[] readGameData(String filePath) throws IOException {
-        // Implement the logic to read game data from the specified file
         ArrayList<Game> games = new ArrayList<>();
         ArrayList<String> lines;
         try {
@@ -53,6 +50,8 @@ public class Main {
                 continue; 
             }
             String[] gameData = lines.get(i).split(",");   
+            // The CSV lists the away team first, but Game takes the home team first, so the
+            // team and score columns are passed in swapped on purpose.
             Game game = new Game(gameData[0], gameData[5], gameData[3], gameData[1], gameData[2], Integer.parseInt(gameData[6]), Integer.parseInt(gameData[4]), gameData[7]);
             games.add(game);
         }
@@ -60,6 +59,9 @@ public class Main {
     }
         
 
+    // Appends one pick per call, so earlier picks are never rewritten. Whether the
+    // file exists has to be checked before the writer opens it, because opening in
+    // append mode creates the file.
     public static void writePicksData(Picks pick, String filePath) throws IOException {
         File file = new File(filePath);
         boolean isNew = !file.exists();
@@ -69,9 +71,7 @@ public class Main {
             }
             out.println(pick.toCsv());
 
-        } catch (IOException e) {
-            e.printStackTrace();
-            throw e;
+        } finally{
         }
     }
 
@@ -81,6 +81,8 @@ public class Main {
         ArrayList<String> lines;
         try {
             lines = readAllLines(filePath);
+        // No file means nobody has saved a pick yet (first run), so this returns
+        // an empty array instead of failing.    
         } catch (FileNotFoundException e) {
             return new Picks[0];
         } 

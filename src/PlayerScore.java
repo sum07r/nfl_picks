@@ -3,7 +3,6 @@ public class PlayerScore {
     private String name;
     private int correct;
     private int total;
-    private double percentage;
     private int points;
     private int currentStreak;
     private int longestStreak;
@@ -12,7 +11,6 @@ public class PlayerScore {
         this.name = name;
         this.correct = correct;
         this.total = total;
-        this.percentage = 100.0 * (correct / (double) total);
         this.points = 0;
         this.currentStreak = 0;
         this.longestStreak = 0;
@@ -38,6 +36,8 @@ public class PlayerScore {
         this.total++;
     }
 
+    // division is done in decimals. 
+    // Returns 0 when there are no scored picks to avoid dividing by zero.
     public double getPercentage() {
         if (total == 0) {
             return 0.0;
@@ -58,6 +58,8 @@ public class PlayerScore {
         return currentStreak;
     }
 
+    // Streaks follow the order picks were entered in
+    // A wrong pick resets the current streak but never lowers the longest one.
     public void recordStreak(boolean correct) {
         if (correct) {
             this.currentStreak++;
@@ -71,14 +73,6 @@ public class PlayerScore {
 
     public int getLongestStreak() {
         return longestStreak;
-    }
-
-    public void setLongestStreak(int longestStreak) {
-        this.longestStreak = longestStreak;
-    }
-
-    public String toString() {
-        return String.format("%d - %s (%d/%d)", points, percentage, name, correct, total);
     }
 
 }
