@@ -74,7 +74,7 @@ public class Menu {
             System.out.print("Enter your pick (home or away team): ");
             pick = scanner.nextLine().toUpperCase();
         }
-        double confidence = askInput("Enter your confidence level (1-5): ", 1, 5);
+        int confidence = askInput("Enter your confidence level (1-5): ", 1, 5);
 
         Picks userPick = new Picks(name, gameId, pick, confidence);
         try {

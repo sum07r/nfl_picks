@@ -89,7 +89,7 @@ public class Main {
                 continue; 
             }
             String[] pickData = lines.get(i).split(",");
-            Picks pick = new Picks(pickData[0], pickData[1], pickData[2], Double.parseDouble(pickData[3]));
+            Picks pick = new Picks(pickData[0], pickData[1], pickData[2], Integer.parseInt(pickData[3]));
             picks.add(pick);
         }
         
