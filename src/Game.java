@@ -51,18 +51,5 @@ public class Game {
         return winner;
     }
 
-    public String toString() {
-        return "Game{" +
-                "gameId='" + gameId + '\'' +
-                ", homeTeam='" + homeTeam + '\'' +
-                ", awayTeam='" + awayTeam + '\'' +
-                ", gameDate='" + gameDate + '\'' +
-                ", gameWeek='" + gameWeek + '\'' +
-                ", homeScore=" + homeScore +
-                ", awayScore=" + awayScore +
-                ", winner='" + winner + '\'' +
-                '}';
-    }
-
 
 }
