@@ -27,11 +27,16 @@ public class Leaderboard {
             }
             playerScore.addTotal();
             if (pick.getPick().equals(game.getWinner())) {
+                playerScore.addPoints(1 * pick.getConfidence());
                 playerScore.addCorrect();
             }
         }
         ArrayList<PlayerScore> standings = new ArrayList<>(playerScores.values());
         standings.sort((a, b) -> {
+            int pointComparison = Integer.compare(b.getPoints(), a.getPoints());
+            if (pointComparison != 0) {
+                return pointComparison;
+            }
             int percentageComparison = Double.compare(b.getPercentage(), a.getPercentage());
             if (percentageComparison != 0) {
                 return percentageComparison;
@@ -46,7 +51,7 @@ public class Leaderboard {
         System.out.println("Leaderboard:");
         int rank = 1;
         for (PlayerScore playerScore : standings) {
-            System.out.printf("%d. %-10s %d/%d (%.1f%%)%n", rank, playerScore.getName(), playerScore.getCorrect(), playerScore.getTotal(), playerScore.getPercentage());
+            System.out.printf("%d. %-10s %3d pts  %d/%d (%.1f%%)%n", rank, playerScore.getName(), playerScore.getPoints(),playerScore.getCorrect(), playerScore.getTotal(), playerScore.getPercentage());
             rank++;
         }
     }

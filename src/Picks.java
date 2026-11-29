@@ -3,9 +3,9 @@ public class Picks {
     private String name;
     private String gameId;
     private String pick;
-    private double confidence;
+    private int confidence;
 
-    public Picks(String name, String gameId, String pick, double confidence) {
+    public Picks(String name, String gameId, String pick, int confidence) {
         this.name = name;
         this.gameId = gameId;
         this.pick = pick;
@@ -24,7 +24,7 @@ public class Picks {
         return pick;
     }
 
-    public double getConfidence() {
+    public int getConfidence() {
         return confidence;
     }
 

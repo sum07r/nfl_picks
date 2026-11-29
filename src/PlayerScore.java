@@ -4,12 +4,14 @@ public class PlayerScore {
     private int correct;
     private int total;
     private double percentage;
+    private int points;
 
     public PlayerScore(String name, int correct, int total) {
         this.name = name;
         this.correct = correct;
         this.total = total;
         this.percentage = 100.0 * (correct / (double) total);
+        this.points = 0;
     }
 
     public String getName() {
@@ -40,8 +42,16 @@ public class PlayerScore {
         return 100.0 * (correct / (double) total);
     }
 
+    public int getPoints() {
+        return points;
+    }
+
+    public void addPoints(int points) {
+        this.points += points;
+    }
+
     public String toString() {
-        return String.format("%.1f%% - %s (%d/%d)", percentage, name, correct, total);
+        return String.format("%d - %s (%d/%d)", points, percentage, name, correct, total);
     }
 
 }
