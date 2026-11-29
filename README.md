@@ -8,7 +8,7 @@ I argue with friends about who's best at picking NFL games, but no one actually 
 
 ## How It Works
 
-Game results come from ESPN's public scoreboard and are saved to `data/week.csv`, one finished game per line. The Java program loads those games, lets a player enter picks through a text menu, and saves each pick to `data/picks.csv`. The leaderboard compares each saved pick with its game's real winner, then shows each player's record and accuracy.
+Game results come from ESPN's public scoreboard and are saved to `data/week.csv`, one finished game per line. The Java program loads those games, lets a player enter picks through a text menu, and saves each pick to `data/picks.csv`. The leaderboard compares each saved pick with its game's real winner, then shows each player's record, accuracy, points, and streaks. 
 
 ![System diagram](docs/diagram.png)
 
@@ -41,20 +41,69 @@ The menu has four options:
 3. **Leaderboard** scores every saved pick and prints each player's record.
 4. **Exit** quits.
 
-Example session:
+Example session (Leaderboard has pre-saved picks in addition to the current ones made):
 
 ```
-<!-- TODO: replace this block with real output pasted from your terminal:
-     view the games, make one or two picks, then open the leaderboard -->
+$ scripts/run.sh
+Menu:
+1. View Games
+2. Make a Pick
+3. View Leaderboard
+4. Exit
+Enter your choice: 1
+Games:
+1. IND at HOU
+2. MIA at BUF
+3. NO at CHI
+4. TEN at DAL
+5. TB at DET
+6. ARI at KC
+7. PIT at PHI
+8. BAL at CAR
+9. NYJ at LAC
+10. LV at DEN
+11. JAX at NYG
+12. MIN at SF
+13. CIN at WSH
+Menu:
+1. View Games
+2. Make a Pick
+3. View Leaderboard
+4. Exit
+Enter your choice: 2
+Enter your name: jack
+Enter the game number: 12
+Enter your pick (home or away team): sf
+Enter your confidence level (1-5): 2
+Pick saved successfully!
+Menu:
+1. View Games
+2. Make a Pick
+3. View Leaderboard
+4. Exit
+Enter your choice: 3
+Leaderboard:
+1. sam         11 pts  3/3 (100.0%) [Current Streak: 3] [Longest Streak: 3]
+2. alex         4 pts  2/2 (100.0%) [Current Streak: 2] [Longest Streak: 2]
+3. jack         2 pts  1/1 (100.0%) [Current Streak: 1] [Longest Streak: 1]
+4. kim          0 pts  0/2 (0.0%) [Current Streak: 0] [Longest Streak: 0]
+Menu:
+1. View Games
+2. Make a Pick
+3. View Leaderboard
+4. Exit
+Enter your choice: 4
+Exiting...
 ```
 
 ### Scoring
 
-* Each pick is matched to its game by game ID.
-* A pick is correct if the team picked equals the game's winner.
-* The leaderboard shows correct picks out of total picks, and the percentage.
-* A pick for a game that isn't in `data/week.csv` is ignored.
-* Confidence is saved with each pick, and corresponds to the user's points for each pick. 
+* Each pick is matched to its game by game ID. A pick for a game not in `data/week.csv` is ignored.
+* A pick is correct if the team picked equals the game's winner. Tie games are ignored.
+* A correct pick earns points equal to its confidence (1 to 5). A wrong pick earns 0. You can reuse confidence values across games.
+* The leaderboard ranks players by total points, then by accuracy, then by number of correct picks.
+* A streak is the number of correct picks in a row, in the order the picks were entered. A wrong pick resets the current streak, and the leaderboard shows both the current and the best streak.
+* Names are saved in lowercase, and a player can't pick the same game twice.
 
 ### Data files
 
@@ -83,8 +132,10 @@ Name,Game ID,Pick,Confidence
 
 ## Known Limitations
 
-* The demo uses a completed week, so every game already has a result.
-* Fetching a new week is manual.
+* The demo uses a completed week, so picks can only be entered for games that already have a result.
+* Fetching a new week is manual
+* Streaks follow the order picks were entered, not the order the games were played.
+* A pick can't be edited or deleted from the menu.
 
 ## Roadmap
 
@@ -96,6 +147,7 @@ Name,Game ID,Pick,Confidence
 - [x] Script to compile and run the program
 - [x] Sort the leaderboard by score
 - [x] Confidence points
+- [x] Streak Tracker
 - [ ] Upset tracker
 - [ ] GUI version
 - [ ] Script to fetch a week of results
