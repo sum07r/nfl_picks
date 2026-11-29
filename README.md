@@ -54,7 +54,7 @@ Example session:
 * A pick is correct if the team picked equals the game's winner.
 * The leaderboard shows correct picks out of total picks, and the percentage.
 * A pick for a game that isn't in `data/week.csv` is ignored.
-* Confidence is saved with each pick, but it isn't used in scoring yet.
+* Confidence is saved with each pick, and corresponds to the user's points for each pick. 
 
 ### Data files
 
@@ -85,8 +85,6 @@ Name,Game ID,Pick,Confidence
 
 * The demo uses a completed week, so every game already has a result.
 * Fetching a new week is manual.
-* Player names are case-sensitive.
-* The same player can pick the same game more than once, and both picks count.
 
 ## Roadmap
 
@@ -96,8 +94,8 @@ Name,Game ID,Pick,Confidence
 - [x] Menu for entering picks
 - [x] Scoring and a basic leaderboard
 - [x] Script to compile and run the program
-- [ ] Sort the leaderboard by score
-- [ ] Confidence points
+- [x] Sort the leaderboard by score
+- [x] Confidence points
 - [ ] Upset tracker
 - [ ] GUI version
 - [ ] Script to fetch a week of results
