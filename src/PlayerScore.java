@@ -5,6 +5,8 @@ public class PlayerScore {
     private int total;
     private double percentage;
     private int points;
+    private int currentStreak;
+    private int longestStreak;
 
     public PlayerScore(String name, int correct, int total) {
         this.name = name;
@@ -12,6 +14,8 @@ public class PlayerScore {
         this.total = total;
         this.percentage = 100.0 * (correct / (double) total);
         this.points = 0;
+        this.currentStreak = 0;
+        this.longestStreak = 0;
     }
 
     public String getName() {
@@ -48,6 +52,29 @@ public class PlayerScore {
 
     public void addPoints(int points) {
         this.points += points;
+    }
+
+    public int getCurrentStreak() {
+        return currentStreak;
+    }
+
+    public void recordStreak(boolean correct) {
+        if (correct) {
+            this.currentStreak++;
+            if (this.currentStreak > this.longestStreak) {
+                this.longestStreak = this.currentStreak;
+            }
+        } else {
+            this.currentStreak = 0;
+        }
+    }
+
+    public int getLongestStreak() {
+        return longestStreak;
+    }
+
+    public void setLongestStreak(int longestStreak) {
+        this.longestStreak = longestStreak;
     }
 
     public String toString() {

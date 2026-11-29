@@ -25,11 +25,13 @@ public class Leaderboard {
                 playerScore = new PlayerScore(pick.getName(), 0, 0);
                 playerScores.put(pick.getName(), playerScore);
             }
+            boolean correctPick = pick.getPick().equals(game.getWinner());
             playerScore.addTotal();
-            if (pick.getPick().equals(game.getWinner())) {
-                playerScore.addPoints(1 * pick.getConfidence());
+            if (correctPick) {
                 playerScore.addCorrect();
+                playerScore.addPoints(pick.getConfidence());
             }
+            playerScore.recordStreak(correctPick);
         }
         ArrayList<PlayerScore> standings = new ArrayList<>(playerScores.values());
         standings.sort((a, b) -> {
@@ -51,7 +53,7 @@ public class Leaderboard {
         System.out.println("Leaderboard:");
         int rank = 1;
         for (PlayerScore playerScore : standings) {
-            System.out.printf("%d. %-10s %3d pts  %d/%d (%.1f%%)%n", rank, playerScore.getName(), playerScore.getPoints(),playerScore.getCorrect(), playerScore.getTotal(), playerScore.getPercentage());
+            System.out.printf("%d. %-10s %3d pts  %d/%d (%.1f%%) [Current Streak: %d] [Longest Streak: %d]%n", rank, playerScore.getName(), playerScore.getPoints(),playerScore.getCorrect(), playerScore.getTotal(), playerScore.getPercentage(), playerScore.getCurrentStreak(), playerScore.getLongestStreak());
             rank++;
         }
     }
