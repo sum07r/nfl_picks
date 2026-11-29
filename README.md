@@ -19,6 +19,10 @@ Game results come from ESPN's public scoreboard and are saved to `data/week.csv`
 * External tools: curl, jq, ESPN scoreboard API (unofficial, no key needed)
 * Data storage: CSV files (`data/week.csv` for games, `data/picks.csv` for picks)
 
+## What Changed From the Plan
+
+* Fetching a week of games requires manual commands instead of a bash script. 
+
 ## Setup
 
 Requires Java 25 (tested with OpenJDK Temurin 25.0.4.1). `curl` and `jq` are only needed to fetch a new week of games; the repo already includes a completed week in `data/week.csv`.
