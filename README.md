@@ -42,7 +42,7 @@ The menu has four options:
 
 1. **View Games** lists the games in `data/week.csv`, numbered, away team first.
 2. **Make a Pick** asks for your name, a game number, the team you pick, and a confidence from 1 to 5, then saves the pick.
-3. **Leaderboard** scores every saved pick and prints each player's record.
+3. **Leaderboard** scores every saved pick and prints each player's record, percentage, points, and streaks. 
 4. **Exit** quits.
 
 Example session (Leaderboard has pre-saved picks in addition to the current ones made):
@@ -103,7 +103,7 @@ Exiting...
 ### Scoring
 
 * Each pick is matched to its game by game ID. A pick for a game not in `data/week.csv` is ignored.
-* A pick is correct if the team picked equals the game's winner. Tie games are ignored.
+* A pick is correct if the team picked equals the game's winner. Tie games are counted as incorrect. 
 * A correct pick earns points equal to its confidence (1 to 5). A wrong pick earns 0. You can reuse confidence values across games.
 * The leaderboard ranks players by total points, then by accuracy, then by number of correct picks.
 * A streak is the number of correct picks in a row, in the order the picks were entered. A wrong pick resets the current streak, and the leaderboard shows both the current and the best streak.
@@ -158,7 +158,7 @@ Name,Game ID,Pick,Confidence
 
 ## Demo
 
-<!-- TODO: link to your video walkthrough -->
+https://youtu.be/FsKGJcFlVSU
 
 ## Author
 
